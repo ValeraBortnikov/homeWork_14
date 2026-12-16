@@ -7,9 +7,15 @@ public class DiscountedProduct extends Product {
 
     public DiscountedProduct(String name, int basePrice, int discount) {
         super(name);
-        if (discount < 0 || discount > 100) {
-            System.out.println("Скидка должна быть от 0 до 100");
+
+        if (basePrice <= 0){
+            throw new IllegalArgumentException("Базовая цена не может быть равно 0 и не может иметь отрицательное значение");
         }
+
+        if (discount < 0 || discount > 100) {
+           throw new IllegalArgumentException("Скидка должна быть от 0 до 100");
+        }
+
         this.basePrice = basePrice;
         this.discount = discount;
     }

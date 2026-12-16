@@ -5,7 +5,13 @@ public class SimpleProduct extends Product {
     private int price;
 
     public SimpleProduct(String name, int price) {
+
         super(name);
+
+        if (price <= 0){
+            throw new IllegalArgumentException("Цена не может быть равно 0 и не может иметь отрицательное значение");
+        }
+
         this.price = price;
     }
 
