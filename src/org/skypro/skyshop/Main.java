@@ -6,7 +6,9 @@ import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
 
 import java.util.Arrays;
 
@@ -95,5 +97,47 @@ public class Main {
         System.out.println(Arrays.toString(searchItem.search("конфет")));
         System.out.println(Arrays.toString(searchItem.search("Пе")));
         System.out.println(Arrays.toString(searchItem.search("Ничего не найдено")));
+
+        System.out.println();
+        System.out.println(separator + "Создайте несколько продуктов и нарочно заполните их поля неправильно");
+        System.out.println(separator + "Затем обработайте IllegalArgumentException в блоках try и catch");
+        // Несколько блоков try catch
+        try {
+            Product item7 = new SimpleProduct(null, 25);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e);
+        }
+
+        try {
+            Product item8 = new SimpleProduct("Рис", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e);
+        }
+
+        try {
+            Product item9 = new DiscountedProduct("Конфеты", -1, 30);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e);
+        }
+
+        try {
+            Product item10 = new DiscountedProduct("Конфеты", 195, 110);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e);
+        }
+
+        System.out.println();
+        System.out.println(separator + "Продемонстрируйте в методе main новый метод поиска в двух сценариях");
+        try {
+            Searchable bestResult = searchItem.BestResult("конфет");
+        } catch (BestResultNotFound e) {
+            System.out.println(e);
+        }
+
+        try {
+            Searchable bestResult = searchItem.BestResult("самолёт");
+        } catch (BestResultNotFound e) {
+            System.out.println(e);
+        }
     }
 }
