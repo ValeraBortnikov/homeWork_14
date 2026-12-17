@@ -1,22 +1,23 @@
 package org.skypro.skyshop.search;
 
-public class SearchEngine {
-    private final Searchable[] searchables;
-    private int count = 0;
+import java.util.LinkedList;
+import java.util.List;
 
-    public SearchEngine(int size) {
-        this.searchables = new Searchable[size];
-    }
+public class SearchEngine {
+    private final List<Searchable> searchables = new LinkedList<>();
+
+    // Данный метод тал неактуальным с связи с переходом на коллекции
+    //public SearchEngine(int size) {
+        //this.searchables = new Searchable[size];
+    //}
 
     public void add(Searchable addSearchItem) {
 
-        if (count < searchables.length) {
-            searchables[count++] = addSearchItem;
-        }
+        searchables.add(addSearchItem);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] result = new Searchable[5];
+    public List<Searchable> search(String query) {
+        List<Searchable> result = new LinkedList<>();
         int foundItem = 0;
 
         for (Searchable item : searchables) {
@@ -26,10 +27,7 @@ public class SearchEngine {
             }
 
             if (item.searchTerm().contains(query)) {
-                result[foundItem++] = item;
-                if (foundItem == 5) {
-                    break;
-                }
+                result.add(item);
             }
         }
 
