@@ -32,11 +32,6 @@ public class Main {
         basketItems.addProduct(item5);
 
         System.out.println();
-        System.out.println(separator + "Добавление продукта в заполненную корзину, в которой нет свободного места");
-        basketItems.addProduct(item6);
-        basketItems.addProduct(item1);
-
-        System.out.println();
         System.out.println(separator + "Печать содержимого корзины с несколькими товарами");
         basketItems.basketInfo();
 
@@ -54,7 +49,7 @@ public class Main {
 
         System.out.println();
         System.out.println(separator + "Очистка корзины");
-        basketItems.trashBasket();
+        //basketItems.trashBasket();
 
         System.out.println();
         System.out.println(separator + "Печать содержимого пустой корзины");
@@ -71,7 +66,7 @@ public class Main {
 
         System.out.println();
         System.out.println(separator + "Создайте один объект типа");
-        SearchEngine searchItem = new SearchEngine(10);
+        SearchEngine searchItem = new SearchEngine();
 
         System.out.println();
         System.out.println(separator + "добавьте в него все товары");
@@ -94,9 +89,9 @@ public class Main {
 
         System.out.println();
         System.out.println(separator + "Продемонстрируйте функциональность поиска с помощью объекта SearchEngine");
-        System.out.println(Arrays.toString(searchItem.search("конфет")));
-        System.out.println(Arrays.toString(searchItem.search("Пе")));
-        System.out.println(Arrays.toString(searchItem.search("Ничего не найдено")));
+        System.out.println(searchItem.search("конфет"));
+        System.out.println(searchItem.search("Пе"));
+        System.out.println(searchItem.search("Ничего не найдено"));
 
         System.out.println();
         System.out.println(separator + "Создайте несколько продуктов и нарочно заполните их поля неправильно");
@@ -139,5 +134,26 @@ public class Main {
         } catch (BestResultNotFound e) {
             System.out.println(e);
         }
+
+        System.out.println();
+        System.out.println(separator + "Удалить существующий продукт из корзины");
+        basketItems.removeFromBasketByNameProduct(item2.getName());
+
+        System.out.println();
+        System.out.println(separator + "Вывести удаленные продукты на экран");
+        basketItems.printRemovedProduct();
+
+        System.out.println();
+        System.out.println(separator + "Вывести содержимое корзины с помощью метода printBasket");
+        basketItems.basketTotalInfo();
+
+        System.out.println();
+        System.out.println(separator + "Удалить несуществующий продукт");
+        basketItems.removeFromBasketByNameProduct(item6.getName());
+
+        System.out.println();
+        System.out.println(separator + "Вывести содержимое корзины на экран");
+        basketItems.basketTotalInfo();
+
     }
 }

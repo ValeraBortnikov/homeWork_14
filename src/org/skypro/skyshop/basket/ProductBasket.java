@@ -2,30 +2,19 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
-import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 
 public class ProductBasket {
 
-    private Product[] basket = new Product[5];
+    private List<Product> basket = new LinkedList<>();
+    private List<Product> deleteProducts = new LinkedList<>();
 
     // Метод добавления продукта в корзину
     public void addProduct(Product product) {
         //System.out.println("ProductBasket.addProduct");
-        boolean basketFull = false;
-        for (int i = 0; i < basket.length; i++) {
-
-            if (basket[i] == null) {
-                basket[i] = product;
-                basketFull = true;
-                break;
-            }
-        }
-
-        // Корзина заполнена
-        if (!basketFull) {
-            System.out.println("Невозможно добавить товар " + product.getName() + " в корзину");
-        }
-
+        basket.add(product);
     }
 
     // Метод содержимого корзины
@@ -45,8 +34,8 @@ public class ProductBasket {
         //System.out.println("ProductBasket.basketAmount");
         int sum = 0;
 
-        for (int i = 0; i < basket.length; i++) {
-            sum += basket[i].getAmount();
+        for (int i = 0; i < basket.size(); i++) {
+            sum += basket.get(i).getAmount();
         }
 
         return sum;
@@ -91,20 +80,13 @@ public class ProductBasket {
 
     // Метод проверки корзины
     boolean isBasketEmpty() {
-        boolean checkEmptyBasket = true;
-        if (basket == null) {
-            return checkEmptyBasket;
+
+        if (basket.isEmpty()) {
+            return true;
+        } else {
+            return false;
         }
-        for (Product product : basket) {
-            if (product != null) {
-                checkEmptyBasket = false;
-                break;
-            }
-        }
-        if (!checkEmptyBasket) {
-            return checkEmptyBasket;
-        }
-        return checkEmptyBasket;
+
     }
 
     // Метод вывода сообщения пустой корзины
@@ -115,12 +97,40 @@ public class ProductBasket {
     // Метод очистки корзины
     public void trashBasket() {
         //System.out.println("ProductBasket.trashBasket");
+        System.out.println(!isBasketEmpty());
         if (!isBasketEmpty()) {
-            for (int i = 0; i < basket.length; i++) {
-                basket[i] = null;
+            basket.clear();
+        }
+
+    }
+
+    public void removeFromBasketByNameProduct(String name) {
+        Iterator<Product> iterator = basket.iterator();
+        boolean checkQty = false;
+
+        while (iterator.hasNext()) {
+            Product element = iterator.next();
+            if (element.getName().equals(name)) {
+                deleteProducts.add(element);
+                iterator.remove();
+                checkQty = true;
             }
         }
 
+        if (!checkQty) {
+            deleteProducts.clear();
+            System.out.println("Список пуст");
+        }
+
+    }
+
+    public void printRemovedProduct() {
+        Iterator<Product> iterator = deleteProducts.iterator();
+
+        while (iterator.hasNext()) {
+            Product element = iterator.next();
+            System.out.println(element.getName() + "(цена - " + element.getAmount() + ") удален из корзины");
+        }
     }
 
 }
