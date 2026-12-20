@@ -2,13 +2,15 @@ package org.skypro.skyshop.search;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
     private final List<Searchable> searchables = new LinkedList<>();
 
     // Данный метод тал неактуальным с связи с переходом на коллекции
     //public SearchEngine(int size) {
-        //this.searchables = new Searchable[size];
+    //this.searchables = new Searchable[size];
     //}
 
     public void add(Searchable addSearchItem) {
@@ -16,8 +18,8 @@ public class SearchEngine {
         searchables.add(addSearchItem);
     }
 
-    public List<Searchable> search(String query) {
-        List<Searchable> result = new LinkedList<>();
+    public Map<String, Searchable> search(String query) {
+        Map<String, Searchable> result = new TreeMap<>();
         int foundItem = 0;
 
         for (Searchable item : searchables) {
@@ -27,7 +29,7 @@ public class SearchEngine {
             }
 
             if (item.searchTerm().contains(query)) {
-                result.add(item);
+                result.put(item.searchTerm(), item);
             }
         }
 
@@ -50,7 +52,7 @@ public class SearchEngine {
                 int score = 0;
                 int index = 0;
 
-                while ((index = searchString.indexOf(query.toLowerCase(), index)) !=-1) {
+                while ((index = searchString.indexOf(query.toLowerCase(), index)) != -1) {
                     score++;
                     index++;
                 }

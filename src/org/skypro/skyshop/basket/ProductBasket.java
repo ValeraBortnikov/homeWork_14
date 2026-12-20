@@ -2,27 +2,27 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class ProductBasket {
 
-    private List<Product> basket = new LinkedList<>();
+    private HashMap<String, List<Product>> basket = new HashMap();
     private List<Product> deleteProducts = new LinkedList<>();
 
     // Метод добавления продукта в корзину
     public void addProduct(Product product) {
         //System.out.println("ProductBasket.addProduct");
-        basket.add(product);
+        basket.computeIfAbsent(product.getName(), k -> new ArrayList<>()).add(product);
     }
 
     // Метод содержимого корзины
     public void basketInfo() {
         //System.out.println("ProductBasket.basketInfo");
         if (!isBasketEmpty()) {
-            for (Product element : basket) {
-                System.out.println("В корзине товар " + element.getName() + ": " + element.getAmount());
+            for (List<Product> products : basket.values()) {
+                for (Product element : products) {
+                    System.out.println("В корзине товар " + element.getName() + ": " + element.getAmount());
+                }
             }
         } else {
             printEmptyBasket();
@@ -34,8 +34,10 @@ public class ProductBasket {
         //System.out.println("ProductBasket.basketAmount");
         int sum = 0;
 
-        for (int i = 0; i < basket.size(); i++) {
-            sum += basket.get(i).getAmount();
+        for (List<Product> products : basket.values()) {
+            for (Product element : products) {
+                sum += element.getAmount();
+            }
         }
 
         return sum;
@@ -51,10 +53,12 @@ public class ProductBasket {
             printEmptyBasket();
         } else {
 
-            for (Product element : basket) {
-                System.out.println(element.toString());
-                if (element.isSpecial()) {
-                    countIsSpecial++;
+            for (List<Product> products : basket.values()) {
+                for (Product element : products) {
+                    System.out.println(element.toString());
+                    if (element.isSpecial()) {
+                        countIsSpecial++;
+                    }
                 }
             }
 
@@ -70,12 +74,7 @@ public class ProductBasket {
         if (isBasketEmpty()) {
             return false;
         }
-        for (Product element : basket) {
-            if (element.getName().equalsIgnoreCase(name)) {
-                return true;
-            }
-        }
-        return isBasketEmpty();
+        return basket.containsKey(name);
     }
 
     // Метод проверки корзины
@@ -105,19 +104,12 @@ public class ProductBasket {
     }
 
     public void removeFromBasketByNameProduct(String name) {
-        Iterator<Product> iterator = basket.iterator();
-        boolean checkQty = false;
 
-        while (iterator.hasNext()) {
-            Product element = iterator.next();
-            if (element.getName().equals(name)) {
-                deleteProducts.add(element);
-                iterator.remove();
-                checkQty = true;
-            }
-        }
+        List<Product> removed = basket.remove(name);
 
-        if (!checkQty) {
+        if (removed != null && !removed.isEmpty()) {
+            deleteProducts.addAll(removed);
+        } else {
             deleteProducts.clear();
             System.out.println("Список пуст");
         }
@@ -125,10 +117,7 @@ public class ProductBasket {
     }
 
     public void printRemovedProduct() {
-        Iterator<Product> iterator = deleteProducts.iterator();
-
-        while (iterator.hasNext()) {
-            Product element = iterator.next();
+        for (Product element : deleteProducts) {
             System.out.println(element.getName() + "(цена - " + element.getAmount() + ") удален из корзины");
         }
     }
