@@ -30,6 +30,7 @@ public class Main {
         basketItems.addProduct(item3);
         basketItems.addProduct(item4);
         basketItems.addProduct(item5);
+        basketItems.addProduct(item6);
 
         System.out.println();
         System.out.println(separator + "Печать содержимого корзины с несколькими товарами");
@@ -81,11 +82,13 @@ public class Main {
         System.out.println(separator + "Создайте несколько объектов типа Article");
         Article article1 = new Article(item4.getName() + " по скидке", "Вкусные конфеты стали дешевле");
         Article article2 = new Article(item5.getName() + " по фиксированной цене", item5.getName() + " по фиксированной цене");
+        Article article3 = new Article("Агонь цены!!! " + item4.getName() + " по скидке", "Вкусные конфеты стали дешевле");
 
         System.out.println();
         System.out.println(separator + "добавьте их в Search Engine");
         searchItem.add(article1);
         searchItem.add((article2));
+        searchItem.add((article3));
 
         System.out.println();
         System.out.println(separator + "Продемонстрируйте функциональность поиска с помощью объекта SearchEngine");
