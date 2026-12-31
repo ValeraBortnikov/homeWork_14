@@ -19,11 +19,10 @@ public class ProductBasket {
     public void basketInfo() {
         //System.out.println("ProductBasket.basketInfo");
         if (!isBasketEmpty()) {
-            for (List<Product> products : basket.values()) {
-                for (Product element : products) {
-                    System.out.println("В корзине товар " + element.getName() + ": " + element.getAmount());
-                }
-            }
+            basket.values().stream()
+                    .flatMap(Collection::stream)
+                    .forEach(element ->
+                            System.out.println("В корзине товар " + element.getName() + ": " + element.getAmount()));
         } else {
             printEmptyBasket();
         }
@@ -32,39 +31,23 @@ public class ProductBasket {
     // Метод получения общей стоимости корзины
     public int basketAmount() {
         //System.out.println("ProductBasket.basketAmount");
-        int sum = 0;
-
-        for (List<Product> products : basket.values()) {
-            for (Product element : products) {
-                sum += element.getAmount();
-            }
-        }
-
-        return sum;
+        return basket.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getAmount)
+                .sum();
     }
 
     // Метод, который печатает итоговое содержимое корзины
     public void basketTotalInfo() {
-        //System.out.println("ProductBasket.basketTotalInfo");
-
-        int countIsSpecial = 0;
-
         if (isBasketEmpty()) {
             printEmptyBasket();
         } else {
-
-            for (List<Product> products : basket.values()) {
-                for (Product element : products) {
-                    System.out.println(element.toString());
-                    if (element.isSpecial()) {
-                        countIsSpecial++;
-                    }
-                }
-            }
+            basket.values().stream()
+                    .flatMap(Collection::stream)
+                    .forEach(element -> System.out.println(element.toString()));
 
             System.out.println("Итого: " + basketAmount());
-            System.out.println("Специальных товаров: " + countIsSpecial);
-
+            System.out.println("Специальных товаров: " + getSpecialCount());
         }
     }
 
@@ -80,11 +63,7 @@ public class ProductBasket {
     // Метод проверки корзины
     boolean isBasketEmpty() {
 
-        if (basket.isEmpty()) {
-            return true;
-        } else {
-            return false;
-        }
+        return basket.isEmpty();
 
     }
 
@@ -117,9 +96,14 @@ public class ProductBasket {
     }
 
     public void printRemovedProduct() {
-        for (Product element : deleteProducts) {
-            System.out.println(element.getName() + "(цена - " + element.getAmount() + ") удален из корзины");
-        }
+        deleteProducts.forEach(element ->
+                System.out.println(element.getName() + "(цена - " + element.getAmount() + ") удален из корзины"));
     }
 
+    private long getSpecialCount() {
+        return basket.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
+    }
 }
